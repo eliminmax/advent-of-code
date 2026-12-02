@@ -6,9 +6,9 @@
 
 cd "$(dirname "$(realpath "${BASH_SOURCE[0]}")")" || return 1
 
-local pylibdir="$PWD/pylib"
-local mypystubdir="$pylibdir/.mypy_stubs"
-local toolingbindir="$PWD/bin"
+pylibdir="$PWD/pylib"
+mypystubdir="$pylibdir/.mypy_stubs"
+toolingbindir="$PWD/bin"
 
 # surround with colons to simplify matching if pylibdir is at an end
 case ":$PYTHONPATH:" in
@@ -34,6 +34,9 @@ esac
 
 cd ..
 
+unset pylibdir
+unset mypystubdir
+unset toolingbindir
 unset OLDPWD
 export AOC_GIT_DIR="$PWD"
 
